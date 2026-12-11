@@ -70,8 +70,8 @@ box-shadow:0 0 0 34px #bde6cc14,0 0 0 68px #bde6cc10,0 0 0 102px #bde6cc0b}
 .login-acesso header p{color:#475f57}
 .login-acesso label{font-size:.94rem;margin-bottom:18px}
 .login-acesso input{min-height:50px;border-radius:10px;border-color:#a5b9af;background:#fcfefc}
-.login-acesso button{display:block;width:100%;min-height:50px;border-radius:10px;background:#124e87;margin-top:24px}
-.login-acesso button:hover{background:#0a3967}
+.login-acesso :is(button,.botao){display:block;width:100%;min-height:50px;border-radius:10px;background:#124e87;margin-top:24px;text-align:center}
+.login-acesso :is(button,.botao):hover{background:#0a3967}
 .login-cadastro{margin:22px 0 0;padding:17px 0 0;border-top:1px solid #e0ebe5;text-align:center;font-size:.94rem}
 .login-cadastro a{color:#124e87;text-underline-offset:3px;font-weight:650}
 @media(max-width:670px){
@@ -174,173 +174,15 @@ padding:clamp(16px,3vw,26px)}
 .interna main:has(.campos-previa) .lista-etapas{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:680px){.interna main{margin:16px 12px}.faixa-semed .login-logo{width:39px}}
-</style></head><body class="interna"><div class="faixa-semed" role="banner">
-<div class="login-orgao">
+</style></head><body class="login"><main><div class="login-identidade">
+  <div class="login-orgao">
     <img class="login-logo" src="./prefeitura-porto-velho.png" width="2361" height="3153" alt="Prefeitura de Porto Velho">
     <div class="login-orgao-texto"><strong>SEMED</strong><span>Secretaria Municipal de Educação</span></div>
-  </div></div><main><p class="confirmacao">Demonstração. Use dados fictícios. O preenchimento fica nesta página.</p>
-<noscript><p>Ative o JavaScript para testar o formulário.</p></noscript>
-<section data-passo="0">
-  <header><h1>Escolha a escola</h1></header>
-  <form class="selecao-escola" method="post">
-    <label>Escola<select required><option value="">Selecione uma escola</option><option>E M E F RIO GUAPORE</option><option>EEEFM MARIA A QUEIROZ DE OLIVEIRA</option><option>EMEF ANTONIO FERREIRA DA SILVA</option><option>EMEF BOA ESPERANÇA</option><option>EMEF BOHEMUNDO ALVARES AFONSO</option><option>EMEF BOM JESUS</option><option>EMEF CASTRO ALVES</option><option>EMEF CORA CORALINA</option><option>EMEF DEIGMAR MORAES DE SOUZA</option><option>EMEF ELY BEZERRA DE SALLES</option><option>EMEF ENG WADIH DARWICH ZACARIAS</option><option>EMEF ENGENHO DO MADEIRA</option><option>EMEF ERIADO GOMES DO CARMO</option><option>EMEF ESTELA DE ARAUJO COMPASSO</option><option>EMEF FLOR DO CUPUACU</option><option>EMEF FRANCISCO BRAGA</option><option>EMEF FRANCISCO JOSE CHIQUILITO COIMBRA ERSE</option><option>EMEF FRANCISCO SALES DE OLIVEIRA</option><option>EMEF HEITOR VILLA LOBOS</option><option>EMEF HENRIQUE DIAS</option><option>EMEF JERUSALEM DA AMAZONIA</option><option>EMEF JOAO DE BARROS GOUVEIA</option><option>EMEF JOAO RIBEIRO SOARES</option><option>EMEF JOAQUIM VICENTE RONDON</option><option>EMEF JOSE DE FREITAS</option><option>EMEF JOSE RODRIGUES</option><option>EMEF MANOEL APARICIO NUNES ALMEIDA</option><option>EMEF MANOEL MACIEL NUNES</option><option>EMEF MANOEL PEDRO PEREIRA</option><option>EMEF MARIA FRANCISCA DE JESUS GONCALVES</option><option>EMEF MONTE HOREB</option><option>EMEF MORVAN FREIRE BRASIL</option><option>EMEF NACOES UNIDAS</option><option>EMEF NOSSA SENHORA APARECIDA</option><option>EMEF NOSSA SENHORA DE NAZARE</option><option>EMEF OLYMPIA SALVATORE RIBEIRO</option><option>EMEF PADRE CHIQUINHO</option><option>EMEF PADRE JOSE DE ANCHIETA</option><option>EMEF PE FRANCISCO JOSE PUCCI</option><option>EMEF PROF HERBERT DE ALENCAR</option><option>EMEF PROF MARIA ANGELICA QUEIROZ DE OLIVEIRA</option><option>EMEF PROF PEDRO TAVARES BATALHA</option><option>EMEF PROFESSOR ANTONIO AUGUSTO REBELO DAS CHAGAS</option><option>EMEF PROFESSOR MANOEL GRANGEIRO</option><option>EMEF PROFESSORA JOELMA RODRIGUES DOS SANTOS</option><option>EMEF RAIMUNDO AGOSTINHO DA SILVA</option><option>EMEF RIACHO AZUL</option><option>EMEF RIO PARDO</option><option>EMEF RIO VERDE</option><option>EMEF SANTA JULIA</option><option>EMEF SANTO ANTONIO I</option><option>EMEF SÃO CARLOS</option><option>EMEF SAO FRANCISCO DE ASSIS</option><option>EMEF SAO LUIZ GONZAGA</option><option>EMEF SAO PEDRO</option><option>EMEF SAUL BENNESBY</option><option>EMEF UNIAO</option><option>EMEF UNIAO DA VITÓRIA</option><option>EMEF VALE DO JAMARI</option><option>EMEF VISTA ALEGRE</option><option>EMEI - PEQUENO MESTRE</option><option>EMEI ABC DE JACI</option><option>EMEI CANTO DO UIRAPURU</option><option>EMEI COSME E DAMIAO</option><option>EMEI EDUARDO VALVERDE ARAUJO ALVES</option><option>EMEI ENCANTOS DE MUTUM</option><option>EMEI ENG WALMER ADAO DENNY SIQUEIRA</option><option>EMEI JUDITH HOLDER</option><option>EMEI MAE MARGARIDA</option><option>EMEI MARISE CASTIEL</option><option>EMEI MEU PEQUENO JONES</option><option>EMEI MOISES FERREIRA NETO</option><option>EMEI MORANGUINHO</option><option>EMEI NOVA REPUBLICA</option><option>EMEI ODILIA PEREIRA DE OLIVEIRA II</option><option>EMEI PADRE ZENILDO GOMES DA SILVA</option><option>EMEI PROFESSOR FRANCISCO MARTO DE AZEVEDO</option><option>EMEI PROFESSORA LAUDICEIA MARIA LISBOA MONTEIRO</option><option>EMEI PROFESSORA RONILZA CORDEIRO AFONSO DIAS</option><option>EMEI SAO LUIZ GONZAGA</option><option>EMEI SEMENTES DO ARACA</option><option>EMEIEF 03 DE DEZEMBRO</option><option>EMEIEF 12 DE OUTUBRO</option><option>EMEIEF 13 DE MAIO</option><option>EMEIEF ALEGRIA</option><option>EMEIEF ANTONIO AUGUSTO VASCONCELOS</option><option>EMEIEF AREAL DA FLORESTA</option><option>EMEIEF AUTA DE SOUZA</option><option>EMEIEF BELEZAS DO BURITI</option><option>EMEIEF BILINGUE PORTO VELHO</option><option>EMEIEF BOM PRINCIPIO</option><option>EMEIEF BROTO DO ACAI</option><option>EMEIEF CASTANHEIRA</option><option>EMEIEF CHAPEUZINHO VERMELHO</option><option>EMEIEF COR DE JAMBO</option><option>EMEIEF DR TANCREDO DE ALMEIDA NEVES</option><option>EMEIEF DRA ANA ADELAIDE GRANGEIRO</option><option>EMEIEF ENCANTO DO IPE</option><option>EMEIEF ERMELINDO MONTEIRO BRASIL</option><option>EMEIEF ERNANDES COUTINHO</option><option>EMEIEF ESPERANCA</option><option>EMEIEF FLAMBOYANT</option><option>EMEIEF FLOR DE LARANJEIRA</option><option>EMEIEF FLOR DO PIQUIA</option><option>EMEIEF FRANCISCO ELENILSON NEGREIROS</option><option>EMEIEF GUADALUPE</option><option>EMEIEF JESUS DE NAZARE</option><option>EMEIEF JOAO AFRO VIEIRA</option><option>EMEIEF JOAQUIM VICENTE RONDON</option><option>EMEIEF JORNALISTA FERNANDO ESCARIZ</option><option>EMEIEF JOSE AUGUSTO DA SILVA</option><option>EMEIEF KHRYS DAMARIS</option><option>EMEIEF LAR DA CRIANCA</option><option>EMEIEF MARECHAL RONDON</option><option>EMEIEF MARIA CASAROTO ABATI</option><option>EMEIEF MARIA IZAURA DA COSTA CRUZ</option><option>EMEIEF MIGUEL FERREIRA</option><option>EMEIEF NACIONAL</option><option>EMEIEF NOSSA SENHORA DO AMPARO</option><option>EMEIEF PADRE GEOVANI MENDES</option><option>EMEIEF PE DE MURICI</option><option>EMEIEF PEQUENO POLEGAR</option><option>EMEIEF PEQUENOS TALENTOS</option><option>EMEIEF PINGO DE GENTE</option><option>EMEIEF PROF MARIA JACIRA FEITOSA DE CARVALHO</option><option>EMEIEF PROGRESSO</option><option>EMEIEF RIO MADEIRA</option><option>EMEIEF SANTA MARGARIDA</option><option>EMEIEF SAO MIGUEL</option><option>EMEIEF SENADOR DARCY RIBEIRO</option><option>EMEIEF SENADOR OLAVO GOMES PIRES</option><option>EMEIEF SOM DA CRAVIOLA</option><option>EMEIEF TARUMA</option><option>EMEIEF TUCUMA</option><option>EMEIEF VOO DA JURITI</option><option>EMEIEF VOVO HELENA</option><option>EMEIF ESTRELA DO AMANHA</option><option>EMEIF ULISSES SOARES FERREIRA</option><option>IME ENGENHEIRO FRANCISCO ERSE</option></select></label>
-    <button type="submit">Continuar para o cadastro</button>
-  </form>
-</section>
-<section data-passo="1" hidden style="--cor-etapa:#254D6C">
-  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 1 de 5</p>
-  <h1>Identificação e dados profissionais</h1></header>
-  <form method="post" autocomplete="off">
-    <div class="campos-cadastro"><label>CPF <small>(obrigatório)</small>
-  <input name="PROFISSIONAL_CPF" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{11}" required>
-  </label><label>Nome completo <small>(obrigatório)</small>
-  <input name="PROFISSIONAL_NOME" type="text" maxlength="250" value=""
-   required>
-  </label><label>Nome social
-  <input name="PROFISSIONAL_NOME_SOCIAL" type="text" maxlength="250" value=""
-   >
-  </label><label>Data de nascimento <small>(obrigatório)</small>
-  <input name="PROFISSIONAL_DT_NASCIMENTO" type="date" maxlength="250" value=""
-   required>
-  </label><label>Sexo <small>(obrigatório)</small><select name="PROFISSIONAL_SEXO" required>
-    <option value="">Selecione</option><option value="1" >Masculino</option><option value="2" >Feminino</option><option value="3" >Intersexo</option><option value="4" >Prefere não informar</option></select></label><label>Gênero<select name="PROFISSIONAL_GENERO" >
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Cisgênero</option><option value="2" >Transgênero</option><option value="3" >Não binário</option><option value="4" >Outro</option><option value="5" >Prefere não informar</option></select></label><label>Raça ou cor <small>(obrigatório)</small><select name="PROFISSIONAL_RACA_COR" required>
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Branco(a)</option><option value="2" >Preto(a)</option><option value="3" >Pardo(a)</option><option value="4" >Indígena</option><option value="5" >Amarelo(a)</option></select></label><label>Autodeclaração quilombola <small>(obrigatório)</small><select name="PROFISSIONAL_QUILOMBOLA" required>
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Sim</option><option value="2" >Não</option></select></label><label>Código numérico do país (ISO 3166-1) <small>(obrigatório)</small>
-  <input name="PROFISSIONAL_NACIONALIDADE" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{1,3}" required>
-  <small>Para nacionalidade brasileira, informe 76.</small></label><label>Telefone com DDD
-  <input name="PROFISSIONAL_TELEFONE" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{10,12}" >
-  </label><label>E-mail
-  <input name="PROFISSIONAL_E_MAIL" type="email" maxlength="250" value=""
-   >
-  </label><label>Nível de escolaridade <small>(obrigatório)</small><select name="CO_NIVEL_ESCOLARIDADE" required>
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Ensino fundamental incompleto</option><option value="2" >Ensino fundamental completo</option><option value="3" >Ensino médio incompleto</option><option value="4" >Ensino médio completo</option><option value="5" >Ensino técnico completo</option><option value="6" >Ensino superior incompleto</option><option value="7" >Ensino superior completo</option><option value="8" >Pós-graduação — especialização</option><option value="9" >Pós-graduação — mestrado</option><option value="10" >Pós-graduação — doutorado</option><option value="11" >Sem instrução</option></select></label><label>Tipo de ensino médio <small>(obrigatório)</small><select name="CO_TIPO_ENSINO_MEDIO" required>
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Formação geral</option><option value="2" >Modalidade normal ou magistério</option><option value="3" >Curso técnico</option><option value="4" >Magistério indígena — modalidade normal</option></select></label><label>Natureza da instituição de ensino médio <small>(obrigatório)</small><select name="NATUREZA_INSTITUICAO_MEDIO_PROFISSIONAL" required>
-    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Pública</option><option value="2" >Privada</option></select></label></div>
-    <div class="acoes">
-      <button type="submit">Avançar</button>
-      <button class="voltar" type="button" data-voltar>Voltar</button>
-    </div>
-  </form>
-</section>
-<section data-passo="2" hidden style="--cor-etapa:#13675F">
-  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 2 de 5</p>
-  <h1>Endereço e localização</h1></header>
-  <form method="post" autocomplete="off">
-    <div class="campos-cadastro"><label>Código IBGE da UF <small>(obrigatório)</small>
-  <input name="PROFISSIONAL_CO_UF_RES" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{2}" required>
-  </label><label>Código IBGE do município <small>(obrigatório)</small>
-  <input name="PROFISSIONAL_CO_MUNICIPIO_RES" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{7}" required>
-  </label><label>Logradouro
-  <input name="PROFISSIONAL_DS_LOGRADOURO_RES" type="text" maxlength="1000" value=""
-   >
-  </label><label>Número da residência
-  <input name="PROFISSIONAL_NU_ENDERECO_RES" type="text" maxlength="6" value=""
-   >
-  <small>Se não houver número, informe 00.</small></label><label>Bairro
-  <input name="PROFISSIONAL_BAIRRO_RES" type="text" maxlength="1000" value=""
-   >
-  </label><label>CEP
-  <input name="PROFISSIONAL_CEP_RES" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{8}" >
-  </label><label>Localização geográfica da residência<select name="PROFISSIONAL_LOCALIZACAO_GEOGRAFICA" >
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Urbana</option><option value="2" >Rural</option></select></label><label>Localização diferenciada<select name="PROFISSIONAL_LOCALIZACAO_DIFERENCIADA" >
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Fora de áreas diferenciadas</option><option value="2" >Comunidade quilombola</option><option value="3" >Terra indígena</option><option value="4" >Área de assentamento</option><option value="5" >Área de povos e comunidades tradicionais</option></select></label></div>
-    <div class="acoes">
-      <button type="submit">Avançar</button>
-      <button class="voltar" type="button" data-voltar>Voltar</button>
-    </div>
-  </form>
-</section>
-<section data-passo="3" hidden style="--cor-etapa:#394922">
-  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 3 de 5</p>
-  <h1>Deficiência e condições declaradas</h1></header>
-  <form method="post" autocomplete="off">
-    <div class="campos-cadastro"><fieldset class="opcoes"><legend>Deficiência, TEA ou altas habilidades/superdotação <small>(obrigatório)</small></legend>
-    <p>Marque todas as opções que se aplicam.</p><div class="opcoes-grade"><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="0"
-      >Não informado</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="1"
-      >Baixa visão</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="2"
-      >Visão monocular</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="3"
-      >Cegueira</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="4"
-      >Deficiência auditiva</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="5"
-      >Surdez</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="6"
-      >Surdocegueira</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="7"
-      >Deficiência física</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="8"
-      >Deficiência intelectual</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="9"
-      >Transtorno do espectro autista</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="10"
-      >Altas habilidades/superdotação</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="11"
-      >Não possui</label></div></fieldset></div>
-    <div class="acoes">
-      <button type="submit">Avançar</button>
-      <button class="voltar" type="button" data-voltar>Voltar</button>
-    </div>
-  </form>
-</section>
-<section data-passo="4" hidden style="--cor-etapa:#544B12">
-  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 4 de 5</p>
-  <h1>Formação acadêmica</h1></header>
-  <form method="post" autocomplete="off">
-    <div class="campos-cadastro"><label>Tipo de formação acadêmica <small>(obrigatório)</small><select name="CO_TIPO_FORMACAO_ACADEMICA" required>
-    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Formação superior — tecnológico</option><option value="2" >Formação superior — licenciatura</option><option value="3" >Formação superior — bacharelado</option><option value="5" >Pós-graduação — especialização</option><option value="6" >Pós-graduação — mestrado</option><option value="7" >Pós-graduação — doutorado</option><option value="8" >Formação técnica</option></select></label><label>Área de conhecimento <small>(obrigatório)</small><select name="CO_AREA_CONHECIMENTO_FORMACAO_ACADEMICA" required>
-    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Educação</option><option value="2" >Artes e humanidades</option><option value="3" >Ciências sociais, comunicação e informação</option><option value="4" >Negócios, administração e direito</option><option value="5" >Ciências naturais, matemática e estatística</option><option value="6" >Computação e tecnologias da informação e comunicação</option><option value="7" >Engenharia, produção e construção</option><option value="8" >Agricultura, silvicultura, pesca e veterinária</option><option value="9" >Saúde e bem-estar</option><option value="10" >Serviços</option><option value="99" >Programas básicos</option></select></label><label>Instituição de ensino superior
-  <input name="NO_INSTITUICAO_ENSINO_FORMACAO_ACADEMICA" type="text" maxlength="250" value=""
-   >
-  </label><label>Natureza da instituição de ensino superior<select name="NATUREZA_INSTITUICAO_SUPERIOR_PROFISSIONAL" >
-    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Pública</option><option value="2" >Privada</option></select></label><label>Ano de início da formação
-  <input name="ANO_INICIO_FORMACAO_ACADEMICA" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{4}" >
-  </label><label>Ano de conclusão da formação <small>(obrigatório)</small>
-  <input name="ANO_CONCLUSAO_FORMACAO_ACADEMICA" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{4}" required>
-  </label></div>
-    <div class="acoes">
-      <button type="submit">Avançar</button>
-      <button class="voltar" type="button" data-voltar>Voltar</button>
-    </div>
-  </form>
-</section>
-<section data-passo="5" hidden style="--cor-etapa:#481A22">
-  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 5 de 5</p>
-  <h1>Vínculo e lotação</h1></header>
-  <form method="post" autocomplete="off">
-    <div class="campos-cadastro"><label>Código INEP da escola <small>(obrigatório)</small>
-  <input name="CO_ENTIDADE" type="text" maxlength="8" value=""
-  inputmode="numeric" pattern="[0-9]{8}" required>
-  <small>Para este teste, use o código fictício 12345678.</small></label><label>Tipo de vínculo <small>(obrigatório)</small><select name="CO_TIPO_VINCULO" required>
-    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Estatutário efetivo</option><option value="2" >Contrato temporário</option><option value="3" >Terceirizado</option><option value="4" >Contrato CLT</option><option value="5" >Cargo comissionado</option></select></label><label>Situação do vínculo na rede <small>(obrigatório)</small><select name="SITUACAO_VINCULO_PROFISSIONAL_REDE" required>
-    <option value="">Selecione</option><option value="0" >Não aplicável</option><option value="1" >Ativo</option><option value="2" >Inativo</option><option value="3" >Suspenso</option><option value="4" >Licença</option><option value="5" >Readaptado</option></select></label><label>Data de início do vínculo na rede <small>(obrigatório)</small>
-  <input name="DATA_INICIO_VINCULO_PROFISSIONAL_REDE" type="date" maxlength="250" value=""
-   required>
-  </label><label>Data de fim do vínculo na rede
-  <input name="DATA_FIM_VINCULO_PROFISSIONAL_REDE" type="date" maxlength="250" value=""
-   >
-  </label><label>Função exercida <small>(obrigatório)</small><select name="CO_FUNCAO" required>
-    <option value="">Selecione</option><option value="1" >Docente</option><option value="2" >Tradutor(a) e intérprete de Libras</option><option value="3" >Guia-intérprete</option><option value="4" >Auxiliar ou assistente educacional</option><option value="5" >Docente titular ou coordenador(a) de tutoria EaD</option><option value="6" >Profissional de apoio escolar para alunos com deficiência</option><option value="7" >Profissional ou monitor de atividade complementar</option><option value="8" >Docente tutor(a) auxiliar EaD</option><option value="9" >Instrutor(a) de educação profissional</option><option value="10" >Diretor(a)</option><option value="11" >Coordenador(a) pedagógico(a)</option><option value="12" >Secretário(a) escolar</option><option value="14" >Gestor(a)</option><option value="15" >Merendeira</option><option value="16" >Vice-diretor(a)</option><option value="17" >Auxiliar na escola</option><option value="99" >Outros</option></select></label><label>Data de início da função <small>(obrigatório)</small>
-  <input name="DATA_INGRESSO" type="date" maxlength="250" value=""
-   required>
-  </label><label>Data de fim da função
-  <input name="DATA_FIM" type="date" maxlength="250" value=""
-   >
-  </label><label>Carga horária semanal
-  <input name="CARGA_HORARIA_SEMANAL" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{1,20}" >
-  </label><label>Número de matrícula do profissional
-  <input name="PROFISSIONAL_IDENTIFICACAO_INSTITUICAO" type="text" maxlength="250" value=""
-  inputmode="numeric" pattern="[0-9]{1,40}" >
-  </label></div>
-    <div class="acoes">
-      <button type="submit">Concluir teste</button>
-      <button class="voltar" type="button" data-voltar>Voltar</button>
-    </div>
-  </form>
-</section>
-<section data-passo="6" hidden>
-  <h1>Teste concluído</h1>
-  <p>Você chegou ao fim do formulário.</p>
-  <button type="button" id="reiniciar">Começar outro teste</button>
-</section></main><script src="./demonstracao.js" defer></script></body></html>
+  </div>
+  <div><h1>Cadastro de profissionais</h1><div class="login-detalhe" aria-hidden="true"></div></div>
+  </div>
+  <section class="login-acesso" aria-labelledby="titulo-login">
+  <header><h2 id="titulo-login">Acesse a demonstração</h2><p>Use a conta fictícia abaixo para conhecer o formulário.</p></header>
+  <label>E-mail de teste<input type="text" value="teste@example.org" readonly></label>
+  <label>Senha de teste<input type="text" value="••••••••" readonly></label>
+  <a class="botao" href="./formulario.html">Entrar na demonstração</a></section></main></body></html>
