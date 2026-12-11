@@ -1,0 +1,346 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'unsafe-inline'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração do Cadastro SGP</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf4f1;color:#18342d;font:16px/1.55 system-ui,sans-serif}
+main{max-width:760px;margin:clamp(20px,5vh,60px) auto;padding:clamp(20px,5vw,40px);
+background:#fff;border:1px solid #cddcd6;border-radius:20px}
+header{border-bottom:1px solid #cddcd6;margin-bottom:24px;padding-bottom:16px}
+h1{font-size:clamp(26px,5vw,36px);line-height:1.14;margin:4px 0 10px}
+p{margin:0 0 12px}label{display:block;font-weight:650;margin:0 0 18px}
+small{font-weight:400;color:#475f57}input,select{display:block;margin-top:6px;width:100%;font:inherit;padding:10px 12px;
+border:1px solid #6f877e;border-radius:8px;background:white;color:inherit;min-height:46px}
+button,.botao{background:#165c49;color:#fff;font:inherit;font-weight:700;border:0;border-radius:8px;
+display:inline-block;padding:12px 18px;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #2579d2;outline-offset:3px}
+.erro{background:#fff0eb;color:#842d19;padding:12px;border-radius:8px;margin-bottom:18px}
+a{color:#165c49} @media(max-width:680px){main{margin-left:12px;margin-right:12px}}
+fieldset{border:1px solid #cddcd6;border-radius:12px;margin:0 0 24px;padding:16px;min-width:0}
+legend{font-weight:700;padding:0 6px}.opcoes label{font-weight:400;margin-bottom:6px}
+input[type=checkbox]{display:inline;width:auto;min-height:auto;margin:0 7px 0 0}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.sair{background:none;color:#165c49;text-decoration:underline;padding:4px}
+.confirmacao{background:#edf4f1;padding:12px;border-radius:8px}
+.cabecalho-etapa{background:var(--cor-etapa);color:#fff;border:0;border-radius:12px;padding:20px}
+.cabecalho-etapa p{margin:0 0 4px}
+.progresso{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:0;margin:0 0 18px;list-style:none}
+.progresso li{height:5px;border-radius:4px;background:var(--cor-progresso);opacity:.25}
+.progresso li.concluida,.progresso li[aria-current]{opacity:1}
+.progresso li[aria-current]{outline:2px solid var(--cor-progresso);outline-offset:2px}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.acoes button{background:var(--cor-etapa)}
+.acoes .voltar{order:-1;background:white;color:var(--cor-etapa);border:1px solid currentColor}
+.lista-etapas{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}
+.lista-etapas a{display:block;border:1px solid #cddcd6;border-left:5px solid var(--cor-etapa);
+border-radius:8px;padding:9px 12px;text-decoration:none}
+.lista-etapas a[aria-current]{font-weight:700;background:#edf4f1}
+.planilhas-escolas{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.planilhas-escolas li{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;
+gap:8px 16px;padding:10px 12px;border:1px solid #dce6ef;border-radius:8px}
+.planilhas-escolas small{display:block}
+.campos-previa{border:0;padding:0;margin:0}
+.campos-previa :disabled{opacity:1;color:#475f57;background:#f6f8f7}
+body.login{min-height:100dvh;display:grid;place-items:center;padding:24px;position:relative;isolation:isolate;overflow-x:clip;
+background:radial-gradient(ellipse at 10% 10%,#e1ebf6,transparent 52%),#f5f8fb}
+.login::before,.login::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.login::before{
+background:repeating-radial-gradient(circle at -4% -14%,transparent 0 38px,#658db540 39px 40px,transparent 41px 58px) left top / 54% 69% no-repeat,
+repeating-radial-gradient(circle at 104% 114%,transparent 0 38px,#658db540 39px 40px,transparent 41px 58px) right bottom / 54% 69% no-repeat;
+mask-image:linear-gradient(130deg,#000 3%,transparent 43% 57%,#000 97%)}
+.login::after{
+background:radial-gradient(circle,#4875a58c 1px,transparent 1.7px) right 4vw top 7vh / 13px 13px;
+mask-image:radial-gradient(ellipse at 91% 9%,#000,transparent 19%),radial-gradient(ellipse at 9% 91%,#000,transparent 19%)}
+.login main{display:grid;grid-template-columns:1fr 1fr;width:min(100%,960px);max-width:none;
+margin:0;padding:0;border-color:#d9e5de;border-radius:24px;overflow:hidden;box-shadow:0 22px 70px #193e3021}
+.login-identidade{position:relative;isolation:isolate;overflow:hidden;min-height:490px;display:flex;
+flex-direction:column;justify-content:space-between;align-items:flex-start;padding:clamp(30px,5vw,56px);
+background:linear-gradient(145deg,#092d58,#10487b 70%,#145a85);color:#fff}
+.login-identidade::before{content:"";position:absolute;z-index:-1;right:-13rem;bottom:-19rem;width:36rem;height:36rem;
+border-radius:50%;border:1px solid #bde6cc50;
+box-shadow:0 0 0 34px #bde6cc14,0 0 0 68px #bde6cc10,0 0 0 102px #bde6cc0b}
+.login-orgao{display:flex;align-items:center;gap:18px;color:#fff}
+.login-logo{display:block;width:85px;height:auto;flex:none}
+.login-orgao-texto{padding-left:18px;border-left:1px solid #bde6cc50}
+.login-orgao-texto strong{display:block;font-size:1.1rem;letter-spacing:.06em}
+.login-orgao-texto span{display:block;font-size:.9rem;line-height:1.3;color:#d9f0e2;max-width:18ch}
+.login-identidade h1{max-width:11ch;font-size:clamp(35px,5vw,58px);letter-spacing:-.053em;line-height:1.02;margin:0}
+.login-detalhe{height:4px;width:72px;border-radius:99px;background:linear-gradient(90deg,#f9cc35 0 38%,#6fbd52 38% 74%,#fff 74%);margin-top:24px}
+.login-acesso{align-self:center;min-width:0;padding:clamp(30px,5vw,60px)}
+.login-acesso header{border:0;padding:0;margin:0 0 28px}
+.login-acesso h2{color:#103959;font-size:clamp(27px,4vw,34px);line-height:1.1;letter-spacing:-.04em;margin:0 0 8px}
+.login-acesso header p{color:#475f57}
+.login-acesso label{font-size:.94rem;margin-bottom:18px}
+.login-acesso input{min-height:50px;border-radius:10px;border-color:#a5b9af;background:#fcfefc}
+.login-acesso button{display:block;width:100%;min-height:50px;border-radius:10px;background:#124e87;margin-top:24px}
+.login-acesso button:hover{background:#0a3967}
+.login-cadastro{margin:22px 0 0;padding:17px 0 0;border-top:1px solid #e0ebe5;text-align:center;font-size:.94rem}
+.login-cadastro a{color:#124e87;text-underline-offset:3px;font-weight:650}
+@media(max-width:670px){
+body.login{padding:16px}
+.login::before{background-size:100% 48%;opacity:.7}
+.login::after{opacity:.72;mask-image:radial-gradient(ellipse at 90% 4%,#000,transparent 17%),radial-gradient(ellipse at 10% 96%,#000,transparent 17%)}
+.login main{grid-template-columns:1fr;max-width:460px;border-radius:18px}
+.login-identidade{min-height:auto;gap:24px;padding:24px}
+.login-orgao{gap:12px}
+.login-logo{width:56px}
+.login-orgao-texto{padding-left:12px}
+.login-identidade h1{font-size:clamp(31px,8vw,42px);max-width:15ch}
+.login-detalhe{margin-top:14px}
+.login-acesso{padding:26px 24px}
+}
+.interna{color:#193950;min-height:100vh;background-color:#f3f7fb;
+background-image:radial-gradient(ellipse at 5% 0%,#dae7f4,transparent 52%),radial-gradient(#7497ad32 1px,transparent 1px);
+background-size:auto,16px 16px}
+.faixa-semed{display:flex;align-items:center;justify-content:space-between;gap:12px;
+background:linear-gradient(115deg,#092d58,#10487b 75%,#145a85);padding:13px 20px;position:relative}
+.faixa-semed::after{content:"";position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#f9cc35 0 12%,#6fbd52 12% 28%,#528bb4 28%)}
+.faixa-semed .login-logo{width:48px}
+.faixa-semed .login-orgao-texto span{max-width:none;color:#edf4fa}
+.interna main{max-width:820px;border-color:#d7e3ed;box-shadow:0 14px 48px #163c6012}
+.interna header:not(.cabecalho-etapa){border-color:#dce6ef}
+.interna h1,.interna h2{letter-spacing:-.035em}
+.interna button,.interna .botao{background:#124e87}
+.interna button:hover,.interna .botao:hover{background:#0a3967}
+.interna a,.interna .sair{color:#124e87;text-underline-offset:3px}
+.interna .botao{color:white}
+.interna .sair,.interna .voltar{background:#edf4fa;color:#124e87;border-radius:8px;padding:7px 12px}
+.interna .sair:hover,.interna .voltar:hover{background:#dbe9f5}
+.interna :is(.atalho-secretaria,.atalho-escolas){display:inline-flex;align-items:center;gap:10px;max-width:100%;
+padding:9px 14px;border:1px solid #b9d1e7;border-radius:10px;background:#eaf3fb;
+color:#103f70;font-size:.94rem;font-weight:700;text-decoration:none;line-height:1.4}
+.interna :is(.atalho-secretaria,.atalho-escolas):hover{background:#dcecf9;border-color:#7da6cb}
+.atalho-secretaria::before{content:"";flex:0 0 13px;width:13px;height:13px;
+background:linear-gradient(currentColor,currentColor) left top / 5px 5px no-repeat,
+linear-gradient(currentColor,currentColor) right top / 5px 5px no-repeat,
+linear-gradient(currentColor,currentColor) left bottom / 5px 5px no-repeat,
+linear-gradient(currentColor,currentColor) right bottom / 5px 5px no-repeat}
+.atalho-escolas::before{content:"";flex:0 0 14px;height:14px;border:1.5px solid currentColor;border-radius:2px;
+background:linear-gradient(currentColor,currentColor) 2px 2px / 3px 3px no-repeat,
+linear-gradient(currentColor,currentColor) 7px 2px / 3px 3px no-repeat,
+linear-gradient(currentColor,currentColor) center bottom / 4px 4px no-repeat}
+.interna .barra-navegacao{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+border-bottom:1px solid #dce6ef;padding-bottom:14px}
+.barra-navegacao .nome-escola{grid-column:1;overflow-wrap:anywhere}
+.barra-navegacao>a{grid-column:2;justify-self:center}
+.menu-conta{position:relative;flex-shrink:0}
+.menu-conta summary{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:8px;
+background:#edf4fa;color:#124e87;font-weight:700;cursor:pointer;list-style:none}
+.menu-conta summary::-webkit-details-marker{display:none}
+.menu-conta summary::before{content:"";flex:0 0 16px;height:16px;border:1.5px solid currentColor;border-radius:50%;
+background:radial-gradient(circle at 50% 34%,currentColor 2px,transparent 2.6px),
+radial-gradient(ellipse at 50% 104%,currentColor 4.8px,transparent 5.4px)}
+.menu-conta summary::after{content:"";width:6px;height:6px;border:solid currentColor;
+border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu-conta[open] summary,.menu-conta summary:hover{background:#dbe9f5}
+.menu-conta[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.menu-conta-opcoes{position:absolute;z-index:2;top:calc(100% + 8px);right:0;
+width:min(280px,calc(100vw - 40px));padding:14px;border:1px solid #d7e3ed;
+border-radius:12px;background:white;box-shadow:0 8px 22px #163c6024}
+.menu-conta-email{margin:0 0 12px;overflow-wrap:anywhere;font-size:.92rem}
+.menu-conta-email small{display:block}
+@media(max-width:540px){
+.interna .barra-navegacao{grid-template-columns:minmax(0,1fr)}
+.barra-navegacao .nome-escola{grid-column:1/-1}
+.barra-navegacao>a{grid-column:1}
+}
+.interna input,.interna select{border-color:#9cb2c3;background-color:#fcfdff}
+.interna .lista-etapas a:hover{background:#eef5fa}
+.interna .lista-etapas a[aria-current]{background:#e6f0f9}
+.interna main:has(.campos-cadastro){width:calc(100% - 32px);max-width:1240px;margin:18px auto;
+padding:clamp(16px,3vw,26px)}
+.interna main:has(.campos-cadastro) nav{margin-bottom:14px;padding-bottom:10px}
+.interna main:has(.campos-cadastro) .cabecalho-etapa{padding:14px 18px;margin-bottom:16px}
+.campos-cadastro{display:grid;grid-template-columns:minmax(0,1fr);gap:12px 20px;margin-bottom:18px}
+.campos-cadastro>label{min-width:0;margin:0}
+.campos-cadastro input,.campos-cadastro select{min-width:0}
+.campos-cadastro .opcoes{grid-column:1/-1;margin:0}
+.campos-cadastro .opcoes-grade{display:grid;grid-template-columns:minmax(0,1fr);gap:6px 20px}
+.campos-cadastro .opcoes label{margin:0}
+.selecao-escola{display:grid;gap:12px;align-items:end}
+.selecao-escola label{min-width:0;margin:0}
+.selecao-escola select{min-width:0}
+.criar-conta-campos{display:grid;gap:12px 20px;margin-bottom:18px}
+.criar-conta-campos label{min-width:0;margin:0}
+.criar-conta-campos .campo-largo{grid-column:1/-1}
+.lista-etapas a{height:100%}
+@media(min-width:560px){
+.lista-etapas,.criar-conta-campos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:700px){
+.campos-cadastro,.campos-cadastro .opcoes-grade{grid-template-columns:repeat(2,minmax(0,1fr))}
+.selecao-escola{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(min-width:1100px){
+.campos-cadastro,.campos-cadastro .opcoes-grade{grid-template-columns:repeat(3,minmax(0,1fr))}
+.interna main:has(.campos-previa) .lista-etapas{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:680px){.interna main{margin:16px 12px}.faixa-semed .login-logo{width:39px}}
+</style></head><body class="interna"><div class="faixa-semed" role="banner">
+<div class="login-orgao">
+    <img class="login-logo" src="./prefeitura-porto-velho.png" width="2361" height="3153" alt="Prefeitura de Porto Velho">
+    <div class="login-orgao-texto"><strong>SEMED</strong><span>Secretaria Municipal de Educação</span></div>
+  </div></div><main><p class="confirmacao">Demonstração. Use dados fictícios. O preenchimento fica nesta página.</p>
+<noscript><p>Ative o JavaScript para testar o formulário.</p></noscript>
+<section data-passo="0">
+  <header><h1>Escolha a escola</h1></header>
+  <form class="selecao-escola" method="post">
+    <label>Escola<select required><option value="">Selecione uma escola</option><option>E M E F RIO GUAPORE</option><option>EEEFM MARIA A QUEIROZ DE OLIVEIRA</option><option>EMEF ANTONIO FERREIRA DA SILVA</option><option>EMEF BOA ESPERANÇA</option><option>EMEF BOHEMUNDO ALVARES AFONSO</option><option>EMEF BOM JESUS</option><option>EMEF CASTRO ALVES</option><option>EMEF CORA CORALINA</option><option>EMEF DEIGMAR MORAES DE SOUZA</option><option>EMEF ELY BEZERRA DE SALLES</option><option>EMEF ENG WADIH DARWICH ZACARIAS</option><option>EMEF ENGENHO DO MADEIRA</option><option>EMEF ERIADO GOMES DO CARMO</option><option>EMEF ESTELA DE ARAUJO COMPASSO</option><option>EMEF FLOR DO CUPUACU</option><option>EMEF FRANCISCO BRAGA</option><option>EMEF FRANCISCO JOSE CHIQUILITO COIMBRA ERSE</option><option>EMEF FRANCISCO SALES DE OLIVEIRA</option><option>EMEF HEITOR VILLA LOBOS</option><option>EMEF HENRIQUE DIAS</option><option>EMEF JERUSALEM DA AMAZONIA</option><option>EMEF JOAO DE BARROS GOUVEIA</option><option>EMEF JOAO RIBEIRO SOARES</option><option>EMEF JOAQUIM VICENTE RONDON</option><option>EMEF JOSE DE FREITAS</option><option>EMEF JOSE RODRIGUES</option><option>EMEF MANOEL APARICIO NUNES ALMEIDA</option><option>EMEF MANOEL MACIEL NUNES</option><option>EMEF MANOEL PEDRO PEREIRA</option><option>EMEF MARIA FRANCISCA DE JESUS GONCALVES</option><option>EMEF MONTE HOREB</option><option>EMEF MORVAN FREIRE BRASIL</option><option>EMEF NACOES UNIDAS</option><option>EMEF NOSSA SENHORA APARECIDA</option><option>EMEF NOSSA SENHORA DE NAZARE</option><option>EMEF OLYMPIA SALVATORE RIBEIRO</option><option>EMEF PADRE CHIQUINHO</option><option>EMEF PADRE JOSE DE ANCHIETA</option><option>EMEF PE FRANCISCO JOSE PUCCI</option><option>EMEF PROF HERBERT DE ALENCAR</option><option>EMEF PROF MARIA ANGELICA QUEIROZ DE OLIVEIRA</option><option>EMEF PROF PEDRO TAVARES BATALHA</option><option>EMEF PROFESSOR ANTONIO AUGUSTO REBELO DAS CHAGAS</option><option>EMEF PROFESSOR MANOEL GRANGEIRO</option><option>EMEF PROFESSORA JOELMA RODRIGUES DOS SANTOS</option><option>EMEF RAIMUNDO AGOSTINHO DA SILVA</option><option>EMEF RIACHO AZUL</option><option>EMEF RIO PARDO</option><option>EMEF RIO VERDE</option><option>EMEF SANTA JULIA</option><option>EMEF SANTO ANTONIO I</option><option>EMEF SÃO CARLOS</option><option>EMEF SAO FRANCISCO DE ASSIS</option><option>EMEF SAO LUIZ GONZAGA</option><option>EMEF SAO PEDRO</option><option>EMEF SAUL BENNESBY</option><option>EMEF UNIAO</option><option>EMEF UNIAO DA VITÓRIA</option><option>EMEF VALE DO JAMARI</option><option>EMEF VISTA ALEGRE</option><option>EMEI - PEQUENO MESTRE</option><option>EMEI ABC DE JACI</option><option>EMEI CANTO DO UIRAPURU</option><option>EMEI COSME E DAMIAO</option><option>EMEI EDUARDO VALVERDE ARAUJO ALVES</option><option>EMEI ENCANTOS DE MUTUM</option><option>EMEI ENG WALMER ADAO DENNY SIQUEIRA</option><option>EMEI JUDITH HOLDER</option><option>EMEI MAE MARGARIDA</option><option>EMEI MARISE CASTIEL</option><option>EMEI MEU PEQUENO JONES</option><option>EMEI MOISES FERREIRA NETO</option><option>EMEI MORANGUINHO</option><option>EMEI NOVA REPUBLICA</option><option>EMEI ODILIA PEREIRA DE OLIVEIRA II</option><option>EMEI PADRE ZENILDO GOMES DA SILVA</option><option>EMEI PROFESSOR FRANCISCO MARTO DE AZEVEDO</option><option>EMEI PROFESSORA LAUDICEIA MARIA LISBOA MONTEIRO</option><option>EMEI PROFESSORA RONILZA CORDEIRO AFONSO DIAS</option><option>EMEI SAO LUIZ GONZAGA</option><option>EMEI SEMENTES DO ARACA</option><option>EMEIEF 03 DE DEZEMBRO</option><option>EMEIEF 12 DE OUTUBRO</option><option>EMEIEF 13 DE MAIO</option><option>EMEIEF ALEGRIA</option><option>EMEIEF ANTONIO AUGUSTO VASCONCELOS</option><option>EMEIEF AREAL DA FLORESTA</option><option>EMEIEF AUTA DE SOUZA</option><option>EMEIEF BELEZAS DO BURITI</option><option>EMEIEF BILINGUE PORTO VELHO</option><option>EMEIEF BOM PRINCIPIO</option><option>EMEIEF BROTO DO ACAI</option><option>EMEIEF CASTANHEIRA</option><option>EMEIEF CHAPEUZINHO VERMELHO</option><option>EMEIEF COR DE JAMBO</option><option>EMEIEF DR TANCREDO DE ALMEIDA NEVES</option><option>EMEIEF DRA ANA ADELAIDE GRANGEIRO</option><option>EMEIEF ENCANTO DO IPE</option><option>EMEIEF ERMELINDO MONTEIRO BRASIL</option><option>EMEIEF ERNANDES COUTINHO</option><option>EMEIEF ESPERANCA</option><option>EMEIEF FLAMBOYANT</option><option>EMEIEF FLOR DE LARANJEIRA</option><option>EMEIEF FLOR DO PIQUIA</option><option>EMEIEF FRANCISCO ELENILSON NEGREIROS</option><option>EMEIEF GUADALUPE</option><option>EMEIEF JESUS DE NAZARE</option><option>EMEIEF JOAO AFRO VIEIRA</option><option>EMEIEF JOAQUIM VICENTE RONDON</option><option>EMEIEF JORNALISTA FERNANDO ESCARIZ</option><option>EMEIEF JOSE AUGUSTO DA SILVA</option><option>EMEIEF KHRYS DAMARIS</option><option>EMEIEF LAR DA CRIANCA</option><option>EMEIEF MARECHAL RONDON</option><option>EMEIEF MARIA CASAROTO ABATI</option><option>EMEIEF MARIA IZAURA DA COSTA CRUZ</option><option>EMEIEF MIGUEL FERREIRA</option><option>EMEIEF NACIONAL</option><option>EMEIEF NOSSA SENHORA DO AMPARO</option><option>EMEIEF PADRE GEOVANI MENDES</option><option>EMEIEF PE DE MURICI</option><option>EMEIEF PEQUENO POLEGAR</option><option>EMEIEF PEQUENOS TALENTOS</option><option>EMEIEF PINGO DE GENTE</option><option>EMEIEF PROF MARIA JACIRA FEITOSA DE CARVALHO</option><option>EMEIEF PROGRESSO</option><option>EMEIEF RIO MADEIRA</option><option>EMEIEF SANTA MARGARIDA</option><option>EMEIEF SAO MIGUEL</option><option>EMEIEF SENADOR DARCY RIBEIRO</option><option>EMEIEF SENADOR OLAVO GOMES PIRES</option><option>EMEIEF SOM DA CRAVIOLA</option><option>EMEIEF TARUMA</option><option>EMEIEF TUCUMA</option><option>EMEIEF VOO DA JURITI</option><option>EMEIEF VOVO HELENA</option><option>EMEIF ESTRELA DO AMANHA</option><option>EMEIF ULISSES SOARES FERREIRA</option><option>IME ENGENHEIRO FRANCISCO ERSE</option></select></label>
+    <button type="submit">Continuar para o cadastro</button>
+  </form>
+</section>
+<section data-passo="1" hidden style="--cor-etapa:#254D6C">
+  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 1 de 5</p>
+  <h1>Identificação e dados profissionais</h1></header>
+  <form method="post" autocomplete="off">
+    <div class="campos-cadastro"><label>CPF <small>(obrigatório)</small>
+  <input name="PROFISSIONAL_CPF" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{11}" required>
+  </label><label>Nome completo <small>(obrigatório)</small>
+  <input name="PROFISSIONAL_NOME" type="text" maxlength="250" value=""
+   required>
+  </label><label>Nome social
+  <input name="PROFISSIONAL_NOME_SOCIAL" type="text" maxlength="250" value=""
+   >
+  </label><label>Data de nascimento <small>(obrigatório)</small>
+  <input name="PROFISSIONAL_DT_NASCIMENTO" type="date" maxlength="250" value=""
+   required>
+  </label><label>Sexo <small>(obrigatório)</small><select name="PROFISSIONAL_SEXO" required>
+    <option value="">Selecione</option><option value="1" >Masculino</option><option value="2" >Feminino</option><option value="3" >Intersexo</option><option value="4" >Prefere não informar</option></select></label><label>Gênero<select name="PROFISSIONAL_GENERO" >
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Cisgênero</option><option value="2" >Transgênero</option><option value="3" >Não binário</option><option value="4" >Outro</option><option value="5" >Prefere não informar</option></select></label><label>Raça ou cor <small>(obrigatório)</small><select name="PROFISSIONAL_RACA_COR" required>
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Branco(a)</option><option value="2" >Preto(a)</option><option value="3" >Pardo(a)</option><option value="4" >Indígena</option><option value="5" >Amarelo(a)</option></select></label><label>Autodeclaração quilombola <small>(obrigatório)</small><select name="PROFISSIONAL_QUILOMBOLA" required>
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Sim</option><option value="2" >Não</option></select></label><label>Código numérico do país (ISO 3166-1) <small>(obrigatório)</small>
+  <input name="PROFISSIONAL_NACIONALIDADE" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{1,3}" required>
+  <small>Para nacionalidade brasileira, informe 76.</small></label><label>Telefone com DDD
+  <input name="PROFISSIONAL_TELEFONE" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{10,12}" >
+  </label><label>E-mail
+  <input name="PROFISSIONAL_E_MAIL" type="email" maxlength="250" value=""
+   >
+  </label><label>Nível de escolaridade <small>(obrigatório)</small><select name="CO_NIVEL_ESCOLARIDADE" required>
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Ensino fundamental incompleto</option><option value="2" >Ensino fundamental completo</option><option value="3" >Ensino médio incompleto</option><option value="4" >Ensino médio completo</option><option value="5" >Ensino técnico completo</option><option value="6" >Ensino superior incompleto</option><option value="7" >Ensino superior completo</option><option value="8" >Pós-graduação — especialização</option><option value="9" >Pós-graduação — mestrado</option><option value="10" >Pós-graduação — doutorado</option><option value="11" >Sem instrução</option></select></label><label>Tipo de ensino médio <small>(obrigatório)</small><select name="CO_TIPO_ENSINO_MEDIO" required>
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Formação geral</option><option value="2" >Modalidade normal ou magistério</option><option value="3" >Curso técnico</option><option value="4" >Magistério indígena — modalidade normal</option></select></label><label>Natureza da instituição de ensino médio <small>(obrigatório)</small><select name="NATUREZA_INSTITUICAO_MEDIO_PROFISSIONAL" required>
+    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Pública</option><option value="2" >Privada</option></select></label></div>
+    <div class="acoes">
+      <button type="submit">Avançar</button>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </form>
+</section>
+<section data-passo="2" hidden style="--cor-etapa:#13675F">
+  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 2 de 5</p>
+  <h1>Endereço e localização</h1></header>
+  <form method="post" autocomplete="off">
+    <div class="campos-cadastro"><label>Código IBGE da UF <small>(obrigatório)</small>
+  <input name="PROFISSIONAL_CO_UF_RES" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{2}" required>
+  </label><label>Código IBGE do município <small>(obrigatório)</small>
+  <input name="PROFISSIONAL_CO_MUNICIPIO_RES" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{7}" required>
+  </label><label>Logradouro
+  <input name="PROFISSIONAL_DS_LOGRADOURO_RES" type="text" maxlength="1000" value=""
+   >
+  </label><label>Número da residência
+  <input name="PROFISSIONAL_NU_ENDERECO_RES" type="text" maxlength="6" value=""
+   >
+  <small>Se não houver número, informe 00.</small></label><label>Bairro
+  <input name="PROFISSIONAL_BAIRRO_RES" type="text" maxlength="1000" value=""
+   >
+  </label><label>CEP
+  <input name="PROFISSIONAL_CEP_RES" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{8}" >
+  </label><label>Localização geográfica da residência<select name="PROFISSIONAL_LOCALIZACAO_GEOGRAFICA" >
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Urbana</option><option value="2" >Rural</option></select></label><label>Localização diferenciada<select name="PROFISSIONAL_LOCALIZACAO_DIFERENCIADA" >
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Fora de áreas diferenciadas</option><option value="2" >Comunidade quilombola</option><option value="3" >Terra indígena</option><option value="4" >Área de assentamento</option><option value="5" >Área de povos e comunidades tradicionais</option></select></label></div>
+    <div class="acoes">
+      <button type="submit">Avançar</button>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </form>
+</section>
+<section data-passo="3" hidden style="--cor-etapa:#394922">
+  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 3 de 5</p>
+  <h1>Deficiência e condições declaradas</h1></header>
+  <form method="post" autocomplete="off">
+    <div class="campos-cadastro"><fieldset class="opcoes"><legend>Deficiência, TEA ou altas habilidades/superdotação <small>(obrigatório)</small></legend>
+    <p>Marque todas as opções que se aplicam.</p><div class="opcoes-grade"><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="0"
+      >Não informado</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="1"
+      >Baixa visão</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="2"
+      >Visão monocular</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="3"
+      >Cegueira</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="4"
+      >Deficiência auditiva</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="5"
+      >Surdez</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="6"
+      >Surdocegueira</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="7"
+      >Deficiência física</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="8"
+      >Deficiência intelectual</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="9"
+      >Transtorno do espectro autista</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="10"
+      >Altas habilidades/superdotação</label><label><input type="checkbox" name="PROFISSIONAL_DEFICIENCIA" value="11"
+      >Não possui</label></div></fieldset></div>
+    <div class="acoes">
+      <button type="submit">Avançar</button>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </form>
+</section>
+<section data-passo="4" hidden style="--cor-etapa:#544B12">
+  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 4 de 5</p>
+  <h1>Formação acadêmica</h1></header>
+  <form method="post" autocomplete="off">
+    <div class="campos-cadastro"><label>Tipo de formação acadêmica <small>(obrigatório)</small><select name="CO_TIPO_FORMACAO_ACADEMICA" required>
+    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Formação superior — tecnológico</option><option value="2" >Formação superior — licenciatura</option><option value="3" >Formação superior — bacharelado</option><option value="5" >Pós-graduação — especialização</option><option value="6" >Pós-graduação — mestrado</option><option value="7" >Pós-graduação — doutorado</option><option value="8" >Formação técnica</option></select></label><label>Área de conhecimento <small>(obrigatório)</small><select name="CO_AREA_CONHECIMENTO_FORMACAO_ACADEMICA" required>
+    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Educação</option><option value="2" >Artes e humanidades</option><option value="3" >Ciências sociais, comunicação e informação</option><option value="4" >Negócios, administração e direito</option><option value="5" >Ciências naturais, matemática e estatística</option><option value="6" >Computação e tecnologias da informação e comunicação</option><option value="7" >Engenharia, produção e construção</option><option value="8" >Agricultura, silvicultura, pesca e veterinária</option><option value="9" >Saúde e bem-estar</option><option value="10" >Serviços</option><option value="99" >Programas básicos</option></select></label><label>Instituição de ensino superior
+  <input name="NO_INSTITUICAO_ENSINO_FORMACAO_ACADEMICA" type="text" maxlength="250" value=""
+   >
+  </label><label>Natureza da instituição de ensino superior<select name="NATUREZA_INSTITUICAO_SUPERIOR_PROFISSIONAL" >
+    <option value="">Selecione</option><option value="0" >Não informada</option><option value="1" >Pública</option><option value="2" >Privada</option></select></label><label>Ano de início da formação
+  <input name="ANO_INICIO_FORMACAO_ACADEMICA" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{4}" >
+  </label><label>Ano de conclusão da formação <small>(obrigatório)</small>
+  <input name="ANO_CONCLUSAO_FORMACAO_ACADEMICA" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{4}" required>
+  </label></div>
+    <div class="acoes">
+      <button type="submit">Avançar</button>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </form>
+</section>
+<section data-passo="5" hidden style="--cor-etapa:#481A22">
+  <header class="cabecalho-etapa"><p>Cadastro de profissionais · Etapa 5 de 5</p>
+  <h1>Vínculo e lotação</h1></header>
+  <form method="post" autocomplete="off">
+    <div class="campos-cadastro"><label>Código INEP da escola <small>(obrigatório)</small>
+  <input name="CO_ENTIDADE" type="text" maxlength="8" value=""
+  inputmode="numeric" pattern="[0-9]{8}" required>
+  <small>Para este teste, use o código fictício 12345678.</small></label><label>Tipo de vínculo <small>(obrigatório)</small><select name="CO_TIPO_VINCULO" required>
+    <option value="">Selecione</option><option value="0" >Não informado</option><option value="1" >Estatutário efetivo</option><option value="2" >Contrato temporário</option><option value="3" >Terceirizado</option><option value="4" >Contrato CLT</option><option value="5" >Cargo comissionado</option></select></label><label>Situação do vínculo na rede <small>(obrigatório)</small><select name="SITUACAO_VINCULO_PROFISSIONAL_REDE" required>
+    <option value="">Selecione</option><option value="0" >Não aplicável</option><option value="1" >Ativo</option><option value="2" >Inativo</option><option value="3" >Suspenso</option><option value="4" >Licença</option><option value="5" >Readaptado</option></select></label><label>Data de início do vínculo na rede <small>(obrigatório)</small>
+  <input name="DATA_INICIO_VINCULO_PROFISSIONAL_REDE" type="date" maxlength="250" value=""
+   required>
+  </label><label>Data de fim do vínculo na rede
+  <input name="DATA_FIM_VINCULO_PROFISSIONAL_REDE" type="date" maxlength="250" value=""
+   >
+  </label><label>Função exercida <small>(obrigatório)</small><select name="CO_FUNCAO" required>
+    <option value="">Selecione</option><option value="1" >Docente</option><option value="2" >Tradutor(a) e intérprete de Libras</option><option value="3" >Guia-intérprete</option><option value="4" >Auxiliar ou assistente educacional</option><option value="5" >Docente titular ou coordenador(a) de tutoria EaD</option><option value="6" >Profissional de apoio escolar para alunos com deficiência</option><option value="7" >Profissional ou monitor de atividade complementar</option><option value="8" >Docente tutor(a) auxiliar EaD</option><option value="9" >Instrutor(a) de educação profissional</option><option value="10" >Diretor(a)</option><option value="11" >Coordenador(a) pedagógico(a)</option><option value="12" >Secretário(a) escolar</option><option value="14" >Gestor(a)</option><option value="15" >Merendeira</option><option value="16" >Vice-diretor(a)</option><option value="17" >Auxiliar na escola</option><option value="99" >Outros</option></select></label><label>Data de início da função <small>(obrigatório)</small>
+  <input name="DATA_INGRESSO" type="date" maxlength="250" value=""
+   required>
+  </label><label>Data de fim da função
+  <input name="DATA_FIM" type="date" maxlength="250" value=""
+   >
+  </label><label>Carga horária semanal
+  <input name="CARGA_HORARIA_SEMANAL" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{1,20}" >
+  </label><label>Número de matrícula do profissional
+  <input name="PROFISSIONAL_IDENTIFICACAO_INSTITUICAO" type="text" maxlength="250" value=""
+  inputmode="numeric" pattern="[0-9]{1,40}" >
+  </label></div>
+    <div class="acoes">
+      <button type="submit">Concluir teste</button>
+      <button class="voltar" type="button" data-voltar>Voltar</button>
+    </div>
+  </form>
+</section>
+<section data-passo="6" hidden>
+  <h1>Teste concluído</h1>
+  <p>Você chegou ao fim do formulário.</p>
+  <button type="button" id="reiniciar">Começar outro teste</button>
+</section></main><script src="./demonstracao.js" defer></script></body></html>
